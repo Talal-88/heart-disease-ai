@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardioCare AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="hero">
+        <nav class="navbar">
+            <div class="logo">CardioCare AI</div>
+            <a href="#prediction-form" class="nav-btn">Start Assessment</a>
+        </nav>
+
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="tag">AI-Powered Cardiovascular Screening Support</p>
+                <h1>Protect Your Heart With Smarter Early Risk Detection</h1>
+                <p class="hero-description">
+                    CardioCare AI is a heart health support website designed to estimate cardiovascular risk
+                    using important clinical indicators such as blood pressure, cholesterol, chest pain,
+                    exercise-induced angina, and ECG-related features.
+                </p>
+                <p class="hero-description">
+                    Monitoring cardiovascular health matters because heart disease can develop quietly over time.
+                    Early awareness can support better lifestyle choices, faster medical follow-up, and more informed decision-making.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#prediction-form" class="primary-btn">Check Risk Now</a>
+                    <a href="#about-heart-health" class="secondary-btn">Learn More</a>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <img src="{{ url_for('static', filename='heart.png') }}" class="heart-img" alt="Heart Health Icon">
+
+                <h3>Why Heart Health Matters</h3>
+
+                <div class="stat-item">
+                    <span class="stat-number">Early</span>
+                    <span class="stat-label">screening can support quicker intervention</span>
+                </div>
+
+                <div class="stat-item">
+                    <span class="stat-number">Smart</span>
+                    <span class="stat-label">AI tools can assist in risk awareness</span>
+                </div>
+
+                <div class="stat-item">
+                    <span class="stat-number">Better</span>
+                    <span class="stat-label">monitoring encourages healthier decisions</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about-heart-health" class="info-section">
+        <div class="section-header">
+            <p class="section-tag">Cardiovascular Awareness</p>
+            <h2>Why Heart Health Matters</h2>
+            <p class="section-description">
+                Keeping track of cardiovascular health can support early detection, better monitoring,
+                and healthier long-term lifestyle decisions.
+            </p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <img src="{{ url_for('static', filename='heart-scan.png') }}" class="info-img" alt="Heart Scan Icon">
+                <h3>Early Detection</h3>
+                <p>
+                    Heart disease may develop gradually with limited early symptoms. Recognising warning signs early can help reduce serious complications.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <img src="{{ url_for('static', filename='health-analytics.png') }}" class="info-img" alt="Health Analytics Icon">
+                <h3>Smart Monitoring</h3>
+                <p>
+                    Following important indicators such as blood pressure, cholesterol, and ECG results supports more informed and timely action.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <img src="{{ url_for('static', filename='healthy-lifestyle.png') }}" class="info-img" alt="Healthy Lifestyle Icon">
+                <h3>Better Lifestyle</h3>
+                <p>
+                    Understanding cardiovascular risk can encourage healthier habits, regular follow-up, and stronger long-term prevention.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="prediction-form" class="form-section">
+        <div class="form-wrapper">
+            <div class="form-intro">
+                <p class="section-tag">Clinical Input Form</p>
+                <h2>Enter Patient Information</h2>
+                <p>
+                    Fill in the clinical details below to generate a heart disease risk prediction
+                    using the trained AI model and rule-based reasoning layer.
+                </p>
+            </div>
+
+            <form action="/predict" method="post" class="prediction-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" name="age" min="1" max="120" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select name="gender" required>
+                            <option value="">Select</option>
+                            <option value="0">Female</option>
+                            <option value="1">Male</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Chest Pain Type</label>
+                        <select name="chestpain" required>
+                            <option value="">Select</option>
+                            <option value="0">Typical Angina</option>
+                            <option value="1">Atypical Angina</option>
+                            <option value="2">Non-anginal Pain</option>
+                            <option value="3">Asymptomatic</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Resting Blood Pressure</label>
+                        <input type="number" name="restingBP" min="50" max="250" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Serum Cholesterol</label>
+                        <input type="number" name="serumcholestrol" min="100" max="600" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fasting Blood Sugar</label>
+                        <select name="fastingbloodsugar" required>
+                            <option value="">Select</option>
+                            <option value="0">False</option>
+                            <option value="1">True</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Resting ECG</label>
+                        <select name="restingrelectro" required>
+                            <option value="">Select</option>
+                            <option value="0">Normal</option>
+                            <option value="1">ST-T Wave Abnormality</option>
+                            <option value="2">Left Ventricular Hypertrophy</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Maximum Heart Rate</label>
+                        <input type="number" name="maxheartrate" min="50" max="220" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Exercise Induced Angina</label>
+                        <select name="exerciseangia" required>
+                            <option value="">Select</option>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Oldpeak</label>
+                        <input type="number" step="any" name="oldpeak" min="0" max="10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Slope</label>
+                        <select name="slope" required>
+                            <option value="">Select</option>
+                            <option value="0">Not specified (code 0)</option>
+                            <option value="1">Upsloping</option>
+                            <option value="2">Flat</option>
+                            <option value="3">Downsloping</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Number of Major Vessels</label>
+                        <select name="noofmajorvessels" required>
+                            <option value="">Select</option>
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">Generate Prediction</button>
+                    <button type="reset" class="secondary-btn form-reset">Reset</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</body>
+</html>

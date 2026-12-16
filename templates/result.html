@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result | CardioCare AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="result-page">
+    <div class="result-container">
+        <div class="result-top">
+            <p class="section-tag">Prediction Summary</p>
+            <h1>CardioCare AI Result</h1>
+            <p class="result-subtitle">
+                Below is the AI model prediction based on the entered patient data.
+            </p>
+        </div>
+
+        <div class="result-card">
+            <h2 class="{{ result_class }}">{{ result }}</h2>
+            <p class="status-message">{{ status_message }}</p>
+
+            <div class="confidence-box">
+                <span class="confidence-label">Model Confidence</span>
+                <span class="confidence-value">{{ confidence }}%</span>
+                <span class="confidence-label">Confidence Level: {{ confidence_level }}</span>
+                <span class="confidence-label">Predicted probability of heart disease: {{ risk_probability }}%</span>
+            </div>
+        </div>
+
+        <div class="reasoning-grid">
+            <div class="reasoning-card">
+                <h3>Rule-Based Reasoning</h3>
+                <p>{{ rule_result }}</p>
+            </div>
+
+            <div class="reasoning-card">
+                <h3>Clinical Factors Highlighted</h3>
+                {% if reasons %}
+                    <ul class="reasons-list">
+                        {% for reason in reasons %}
+                            <li>{{ reason }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No major rule-based warning factors were triggered.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="result-note">
+            <p>{{ disclaimer }}</p>
+        </div>
+
+        <div class="result-actions">
+            <a href="/" class="primary-btn">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

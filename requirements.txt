@@ -1,0 +1,7 @@
+# model.pkl was saved with scikit-learn 1.8.0; other versions may fail to load it
+scikit-learn==1.8.0
+pandas>=3.1
+numpy>=2.5
+joblib>=1.6
+flask>=3.1
+matplotlib>=3.11
