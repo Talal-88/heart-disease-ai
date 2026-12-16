@@ -4,7 +4,7 @@ A small Flask website that estimates heart disease risk from 12 clinical measure
 
 ![CardioCare AI home page](docs/screenshot.png)
 
-> This is a student machine learning project. It is not a medical device and must not be used for diagnosis or treatment.
+> This project was made as coursework for an Artificial Intelligence course. It is not a medical device and must not be used for diagnosis or treatment.
 
 ## Quick start
 
@@ -69,6 +69,8 @@ Python, pandas, NumPy, scikit-learn, joblib, Matplotlib, Flask.
 - [Limitations](docs/limitations.md)
 
 ## Authors
+
+Group coursework for an Artificial Intelligence course, by:
 
 - Talal Al Bulushi
 - Abdulrahman Al Zadjali
