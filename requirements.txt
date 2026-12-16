@@ -1,7 +1,63 @@
-# model.pkl was saved with scikit-learn 1.8.0; other versions may fail to load it
+blinker==1.9.0
+    # via flask
+click==8.5.1
+    # via flask
+cloudpickle==3.1.3
+    # via joblib
+contourpy==1.4.0
+    # via matplotlib
+cycler==0.12.1
+    # via matplotlib
+flask==3.1.3
+    # via heart-disease-ai
+fonttools==4.69.1
+    # via matplotlib
+itsdangerous==2.2.0
+    # via flask
+jinja2==3.1.6
+    # via flask
+joblib==1.6.0
+    # via
+    #   heart-disease-ai
+    #   scikit-learn
+kiwisolver==1.5.1
+    # via matplotlib
+markupsafe==3.0.4
+    # via
+    #   flask
+    #   jinja2
+    #   werkzeug
+matplotlib==3.11.2
+    # via heart-disease-ai
+numpy==2.5.5
+    # via
+    #   contourpy
+    #   heart-disease-ai
+    #   matplotlib
+    #   pandas
+    #   scikit-learn
+    #   scipy
+packaging==26.4
+    # via matplotlib
+pandas==3.1.2
+    # via heart-disease-ai
+pillow==13.0.0
+    # via matplotlib
+pyparsing==3.3.4
+    # via matplotlib
+python-dateutil==4.0.0
+    # via
+    #   matplotlib
+    #   pandas
 scikit-learn==1.8.0
-pandas>=3.1
-numpy>=2.5
-joblib>=1.6
-flask>=3.1
-matplotlib>=3.11
+    # via heart-disease-ai
+scipy==1.18.1
+    # via scikit-learn
+threadpoolctl==3.8.0
+    # via scikit-learn
+tzdata==2026.6
+    # via
+    #   pandas
+    #   python-dateutil
+werkzeug==3.1.9
+    # via flask

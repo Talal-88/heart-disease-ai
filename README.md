@@ -8,23 +8,30 @@ A small Flask website that estimates heart disease risk from 12 clinical measure
 
 ## Quick start
 
-Requires Python 3.13 (3.11 or newer should also work).
+The project uses [uv](https://docs.astral.sh/uv/) to manage Python and dependencies. With uv installed:
+
+```
+uv sync
+uv run app.py
+```
+
+`uv sync` installs Python 3.13 if needed, creates `.venv` and installs the exact versions in `uv.lock`. Then open http://127.0.0.1:5000 and fill in the form.
+
+To retrain the model and regenerate the figures:
+
+```
+uv run train_model.py
+uv run graphs.py
+uv run model_graphs.py
+```
+
+Without uv, use Python 3.12 or newer and pip:
 
 ```
 python -m venv .venv
 .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python app.py
-```
-
-Then open http://127.0.0.1:5000 and fill in the form.
-
-To retrain the model and regenerate the figures:
-
-```
-python train_model.py
-python graphs.py
-python model_graphs.py
 ```
 
 ## Features
@@ -56,6 +63,9 @@ heart.csv            dataset
 model.pkl            trained Random Forest
 templates/, static/  HTML pages, CSS and images
 docs/                how it works, evaluation, limitations
+pyproject.toml       project settings and dependencies (uv)
+uv.lock              exact dependency versions (uv)
+requirements.txt     same pins for pip, exported from uv.lock
 ```
 
 ## Built with

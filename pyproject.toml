@@ -1,0 +1,25 @@
+[project]
+name = "heart-disease-ai"
+version = "0.1.0"
+description = "Flask web app that predicts heart disease risk with a Random Forest model (AI course project)"
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "Talal Al Bulushi" },
+    { name = "Abdulrahman Al Zadjali" },
+    { name = "Al-Waleed Al Hilali" },
+]
+requires-python = ">=3.12"
+dependencies = [
+    # model.pkl was saved with scikit-learn 1.8.0; other versions may fail to load it
+    "scikit-learn==1.8.0",
+    "pandas>=3.1",
+    "numpy>=2.5",
+    "joblib>=1.6",
+    "flask>=3.1",
+    "matplotlib>=3.11",
+]
+
+[tool.uv]
+# This is an app, not a library, so there is nothing to build or install
+package = false

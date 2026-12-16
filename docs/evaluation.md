@@ -72,8 +72,8 @@ On the test split, every patient the model gave a disease probability under 50% 
 ## Reproducing
 
 ```
-pip install -r requirements.txt
-python train_model.py
+uv sync
+uv run train_model.py
 ```
 
 Numbers above were produced with scikit-learn 1.8.0 and Python 3.13.
